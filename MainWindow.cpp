@@ -23,7 +23,9 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
     setWindowTitle("Mercury — LiaisonOS");
-    setFixedSize(320, 200);
+    // 230 (was 200) leaves room for the status label to wrap to 2-3 lines
+    // without clipping the longer messages (e.g. the control-socket error).
+    setFixedSize(320, 230);
 
     QWidget *central = new QWidget(this);
     setCentralWidget(central);
@@ -61,6 +63,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     m_statusLabel = new QLabel("Ready", central);
     m_statusLabel->setAlignment(Qt::AlignCenter);
+    // Wrap long messages (e.g. the "control socket not reachable" error) onto
+    // multiple lines instead of clipping them to the window width.
+    m_statusLabel->setWordWrap(true);
     m_statusLabel->setStyleSheet("font-size: 11px; color: #555;");
     vbox->addWidget(m_statusLabel);
 
